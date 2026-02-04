@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Product Card and User Registration Form with validation and dark/light mode">
+    <title>Interactive Product Card & Registration Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header with Theme Toggle -->
+    <header class="header">
+        <div class="container">
+            <h1>Interactive Web Components</h1>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode">
+                <span class="toggle-icon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Product Card Section -->
+            <section class="product-section">
+                <h2>Featured Product</h2>
+                <div class="product-card" id="product-card">
+                    <div class="product-image-wrapper">
+                        <img 
+                            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop" 
+                            alt="Premium Wireless Headphones" 
+                            class="product-image"
+                            id="product-image"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div class="image-fallback" style="display: none;">
+                            <span>📦</span>
+                            <p>Image not available</p>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Premium Wireless Headphones</h3>
+                        <p class="product-description">
+                            Experience crystal-clear audio with our premium wireless headphones. 
+                            Featuring active noise cancellation, 30-hour battery life, and premium comfort.
+                        </p>
+                        <div class="product-footer">
+                            <span class="product-price">$299.99</span>
+                            <button id="add-to-cart-btn" class="btn btn-primary">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <div id="cart-success-message" class="success-message" style="display: none;">
+                            ✓ Product added to cart successfully!
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Registration Form Section -->
+            <section class="form-section">
+                <h2>User Registration</h2>
+                <form id="registration-form" class="registration-form" novalidate>
+                    <!-- Full Name Field -->
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="full-name" 
+                            name="fullName" 
+                            class="form-input"
+                            placeholder="Enter your full name"
+                            aria-describedby="full-name-error"
+                        >
+                        <span id="full-name-error" class="error-message"></span>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input"
+                            placeholder="Enter your email address"
+                            aria-describedby="email-error"
+                        >
+                        <span id="email-error" class="error-message"></span>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                class="form-input"
+                                placeholder="Enter your password (min 8 characters)"
+                                aria-describedby="password-error"
+                            >
+                            <button 
+                                type="button" 
+                                class="password-toggle" 
+                                id="password-toggle"
+                                aria-label="Toggle password visibility"
+                            >
+                                👁️
+                            </button>
+                        </div>
+                        <span id="password-error" class="error-message"></span>
+                    </div>
+
+                    <!-- Confirm Password Field -->
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <div class="password-wrapper">
+                            <input 
+                                type="password" 
+                                id="confirm-password" 
+                                name="confirmPassword" 
+                                class="form-input"
+                                placeholder="Re-enter your password"
+                                aria-describedby="confirm-password-error"
+                            >
+                            <button 
+                                type="button" 
+                                class="password-toggle" 
+                                id="confirm-password-toggle"
+                                aria-label="Toggle confirm password visibility"
+                            >
+                                👁️
+                            </button>
+                        </div>
+                        <span id="confirm-password-error" class="error-message"></span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="submit-btn" class="btn btn-submit">
+                        Register
+                    </button>
+
+                    <!-- Form Success Message -->
+                    <div id="form-success-message" class="success-message" style="display: none;">
+                        ✓ Registration successful! Welcome aboard!
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Interactive Web Components. Built with HTML, CSS & JavaScript.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
